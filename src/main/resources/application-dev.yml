@@ -1,0 +1,93 @@
+#本地开发环境
+server:
+  port: 8081
+  max-http-header-size: 4048576
+
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/bd-no3?useUnicode=true&characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&allowMultiQueries=true&serverTimezone=UTC
+    username: root
+    password: htcc2021
+  mybatis-plus:
+    mapper-locations: mapper/*.xml
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+      map-underscore-to-camel-case: true
+    type-aliases-package: com.htcc.bdno3.entity
+  #    password: 3eJam854E9TiLEiz
+  #    Hikari连接池配置
+  #    hikari:
+  #      #最小空闲连接数量
+  #      minimum-idle: 5
+  #      #空闲连接存活最大时间 默认
+  #      idle-timeout:
+  #      #连接池最大连接数，默认是10
+  #      maximum-pool-size: 10
+  #      #此属性控制从池返回的连接的默认自动提交行为,默认值：true
+  #      auto-commit: true
+  #      #连接池母子
+  #      pool-name: MyHikariCP
+  #      #此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认1800000即30分钟
+  #      max-lifetime: 1800000
+  #      #数据库连接超时时间,默认30秒，即30000
+  #      connection-timeout: 30000
+  #      connection-test-query: SELECT 1
+  redis:
+    database: 3           # Redis服务器数据库
+    host: 192.168.1.33
+    port: 6379            # Redis服务器连接端口
+    timeout: 6000ms       # 连接超时时间（毫秒）
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        max-wait: -1ms
+        min-idle: 0
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    servlet:
+      load-on-startup: 10
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/*.xml
+  # 实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.htcc.bdno3.entity
+  #数据库配置
+  global-config:
+    db-config:
+      #主键生成类型 AUTO:ID自增，input:用户输入ID，id_worker:全局唯一，uuid:全局唯一UUID
+      id-type: auto
+      field-strategy: not_empty
+      #驼峰下划线转换
+      column-underline: true
+      #逻辑删除配置
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+      db-type: mysql
+    refresh: false
+  configuration:
+    #是否开启自动驼峰命名规则
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+# 解析完成后存储本地文件位置
+# FileController读取文件位置
+
+# 模拟软件ip
+remote:
+  port: 502
+  ip: 192.168.1.17
+
+  #csv配置
+csv:
+  #文件存放位置
+  url: D:\DeskTop\test\
+  #  url: /home/nacelle/csv/
+  #设备表
+  equipTable: equip.csv
+  #实时数据表
+  equipMessage: message.csv
+  #警告信息
+  warning: warning.csv
+

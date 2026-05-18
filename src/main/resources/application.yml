@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    #开发环境
+    active: dev
+    #线上测试环境
+    #    active: test
+    #运行环境
+#      active: run
+  main:
+    allow-circular-references: true
+#测试编辑器的提交
